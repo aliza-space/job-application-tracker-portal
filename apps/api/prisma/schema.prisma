@@ -1,0 +1,226 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApplicationStage {
+  SAVED
+  APPLIED
+  OA
+  SCREEN
+  TECH
+  HM
+  OFFER
+  REJECT
+  WITHDRAWN
+  ACCEPTED
+}
+
+enum ApplicationOutcome {
+  ACTIVE
+  REJECTED
+  WITHDRAWN
+  NO_RESPONSE
+  ACCEPTED
+}
+
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  fullName     String?  @map("full_name")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  companies    Company[]
+  contacts     Contact[]
+  applications Application[]
+  stageHistory StageHistory[]
+  tasks        Task[]
+  documents    Document[]
+  notes        Note[]
+
+  @@map("users")
+}
+
+model Company {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  name      String
+  website   String?
+  industry  String?
+  location  String?
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contacts     Contact[]
+  applications Application[]
+  companyNotes Note[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("companies")
+}
+
+model Contact {
+  id          String   @id @default(cuid())
+  userId      String   @map("user_id")
+  companyId   String?  @map("company_id")
+  name        String
+  email       String?
+  phone       String?
+  roleTitle   String?  @map("role_title")
+  linkedinUrl String?  @map("linkedin_url")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company      Company?             @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  applications ApplicationContact[]
+
+  @@index([userId])
+  @@index([companyId])
+  @@map("contacts")
+}
+
+model Application {
+  id          String             @id @default(cuid())
+  userId      String             @map("user_id")
+  companyId   String?            @map("company_id")
+  roleTitle   String             @map("role_title")
+  jobUrl      String?            @map("job_url")
+  location    String?
+  salaryMin   Int?               @map("salary_min")
+  salaryMax   Int?               @map("salary_max")
+  currency    String?
+  description String?
+  stage       ApplicationStage   @default(SAVED)
+  outcome     ApplicationOutcome @default(ACTIVE)
+  appliedAt   DateTime?          @map("applied_at")
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+
+  user         User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company      Company?             @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  contacts     ApplicationContact[]
+  stageHistory StageHistory[]
+  tasks        Task[]
+  documents    Document[]
+  notes        Note[]
+
+  @@index([userId])
+  @@index([userId, stage])
+  @@index([userId, outcome])
+  @@index([companyId])
+  @@map("applications")
+}
+
+model ApplicationContact {
+  applicationId String   @map("application_id")
+  contactId     String   @map("contact_id")
+  relationship  String?
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  contact     Contact     @relation(fields: [contactId], references: [id], onDelete: Cascade)
+
+  @@id([applicationId, contactId])
+  @@index([contactId])
+  @@map("application_contacts")
+}
+
+model StageHistory {
+  id            String            @id @default(cuid())
+  applicationId String            @map("application_id")
+  userId        String            @map("user_id")
+  fromStage     ApplicationStage? @map("from_stage")
+  toStage       ApplicationStage  @map("to_stage")
+  note          String?
+  changedAt     DateTime          @default(now()) @map("changed_at")
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId, changedAt])
+  @@index([userId])
+  @@map("stage_history")
+}
+
+model Task {
+  id                  String       @id @default(cuid())
+  userId              String       @map("user_id")
+  applicationId       String?      @map("application_id")
+  title               String
+  description         String?
+  dueAt               DateTime?    @map("due_at")
+  done                Boolean      @default(false)
+  priority            TaskPriority @default(MEDIUM)
+  reminderSentAt      DateTime?    @map("reminder_sent_at")
+  reminderClaimedAt   DateTime?    @map("reminder_claimed_at")
+  reminderClaimToken  String?      @map("reminder_claim_token")
+  reminderSyncPending Boolean      @default(false) @map("reminder_sync_pending")
+  createdAt           DateTime     @default(now()) @map("created_at")
+  updatedAt           DateTime     @updatedAt @map("updated_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([userId, done, dueAt])
+  @@index([applicationId])
+  @@index([done, dueAt, reminderSentAt, reminderClaimedAt])
+  @@index([done, dueAt, reminderSyncPending])
+  @@map("tasks")
+}
+
+model Document {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  applicationId String   @map("application_id")
+  title         String
+  type          String
+  storageKey    String   @map("storage_key")
+  mimeType      String?  @map("mime_type")
+  sizeBytes     Int?     @map("size_bytes")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([applicationId])
+  @@map("documents")
+}
+
+model Note {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  applicationId String?  @map("application_id")
+  companyId     String?  @map("company_id")
+  title         String?
+  content       String
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application Application? @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  company     Company?     @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([applicationId])
+  @@index([companyId])
+  @@map("notes")
+}

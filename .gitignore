@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds & caches
+dist/
+build/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.turbo/
+.eslintcache
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Logs & runtime artifacts
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS / IDE / Temp
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+tmp/
+temp/
+
+# Test coverage & local database artifacts
+coverage/
+.nyc_output/
+junit.xml
+*.db
+*.sqlite
+*.sqlite-journal

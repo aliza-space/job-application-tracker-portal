@@ -1,0 +1,34 @@
+{
+  "name": "job-application-tracker-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Job Application Tracker Portal monorepo (Next.js + NestJS + Prisma + PostgreSQL)",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace=apps/api run start:dev",
+    "dev:worker": "npm --workspace=apps/api run start:worker:dev",
+    "start:worker": "npm --workspace=apps/api run start:worker",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build:shared": "npm --workspace=packages/shared run build",
+    "build:api": "npm --workspace=apps/api run build",
+    "build:web": "npm --workspace=apps/web run build",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "test:api": "npm --workspace=apps/api run test",
+    "test:api:e2e": "npm --workspace=apps/api run test:e2e",
+    "test:web": "npm --workspace=apps/web run test",
+    "prisma:format": "npm --workspace=apps/api run prisma:format",
+    "prisma:validate": "npm --workspace=apps/api run prisma:validate",
+    "prisma:generate": "npm --workspace=apps/api run prisma:generate",
+    "prisma:migrate": "npm --workspace=apps/api run prisma:migrate",
+    "docker:up": "docker compose --env-file .env -f infra/docker-compose.yml up -d",
+    "docker:down": "docker compose --env-file .env -f infra/docker-compose.yml down"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
