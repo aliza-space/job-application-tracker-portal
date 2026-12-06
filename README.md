@@ -44,25 +44,34 @@ Job search workflows often fragment across spreadsheets, calendars, and scattere
 
 ## Screenshots
 
-Place project screenshots in the [`images/`](./images) directory using the filenames referenced below so they render automatically on GitHub:
+All application screenshots are stored in the [`images/`](./images) directory:
+
+### Sign In Screen
+![Sign In Screen](images/Web%20Interface/Interface%201.png)
 
 ### Dashboard Overview
-![Dashboard Overview](images/dashboard.png)
+![Dashboard Overview](images/Web%20Interface/Interface%202.png)
 
 ### Applications Table and Filters
-![Applications Table](images/applications-list.png)
+![Applications Table and Filters](images/Web%20Interface/Interface%203.png)
+
+### New Application Form with Company Presets
+![New Application Form](images/Web%20Interface/Interface%208.png)
 
 ### Kanban Pipeline Board
-![Kanban Pipeline](images/applications-kanban.png)
+![Kanban Pipeline Board](images/Web%20Interface/Interface%204.png)
 
-### Application Detail, Contacts, and Notes
-![Application Detail](images/application-detail.png)
+### Tasks, Reminders, and ICS Calendar Export
+![Tasks and Reminders](images/Web%20Interface/Interface%205.png)
 
-### Tasks and Reminder Scheduling
-![Tasks and Reminders](images/tasks-reminders.png)
+### Companies Directory
+![Companies Directory](images/Web%20Interface/Interface%206.png)
 
 ### Pipeline Analytics
-![Pipeline Analytics](images/analytics.png)
+![Pipeline Analytics](images/Web%20Interface/Interface%207.png)
+
+### GitHub Repository Overview
+![GitHub Repository Overview](images/Github%20screenshot/Github%20screenshot.png)
 
 ---
 
