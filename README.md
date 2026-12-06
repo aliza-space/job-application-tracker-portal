@@ -33,11 +33,11 @@ Job search workflows often fragment across spreadsheets, calendars, and scattere
 ## Key Capabilities
 
 - **User Authentication and Data Isolation:** Registration and login powered by Argon2id password hashing, JWT Bearer authentication, request rate throttling on auth endpoints, and strict per-user ownership validation across all resources.
-- **Application Lifecycle and Kanban Board:** Manage applications across 9 stages (`SAVED`, `APPLIED`, `SCREEN`, `TECH`, `FINAL`, `OFFER`, `ACCEPTED`, `REJECTED`, `WITHDRAWN`) and 5 outcomes (`ACTIVE`, `OFFER_RECEIVED`, `REJECTED`, `WITHDRAWN`, `ARCHIVED`). Includes stage transition auditing via `StageHistory`, full search/filtering/sorting, and pagination.
+- **Application Lifecycle and Kanban Board:** Manage applications across 10 stages (`SAVED`, `APPLIED`, `OA`, `SCREEN`, `TECH`, `HM`, `OFFER`, `REJECT`, `WITHDRAWN`, `ACCEPTED`) and 5 outcomes (`ACTIVE`, `REJECTED`, `WITHDRAWN`, `NO_RESPONSE`, `ACCEPTED`). Includes stage transition auditing via `StageHistory`, full search/filtering/sorting, and pagination.
 - **Company Directory with Presets and Custom Entry:** Maintain target company profiles with pre-populated Indian product-based and service-based company presets plus manual custom company creation directly inside application and contact forms.
 - **Contacts and Application Linking:** Store recruiter and hiring manager profiles associated with companies and link multiple contacts to specific applications with custom relationship labels.
 - **Interview and Research Notes:** Attach structured notes directly to job applications or companies.
-- **Tasks, Calendar Export, and Crash-Safe Reminders:** Create tasks with due dates and priority levels (`LOW`, `MEDIUM`, `HIGH`), download standard `.ics` calendar files, and schedule automated SMTP reminder emails processed asynchronously by a dedicated BullMQ worker using lease-based atomic database claims and periodic reconciliation.
+- **Tasks, Calendar Export, and Crash-Safe Reminders:** Create tasks with due dates and priority levels (`LOW`, `MEDIUM`, `HIGH`, `URGENT`), download standard `.ics` calendar files, and schedule automated SMTP reminder emails processed asynchronously by a dedicated BullMQ worker using lease-based atomic database claims and periodic reconciliation.
 - **Pipeline Analytics:** Visualize application volume, stage distribution, and outcome metrics in the web portal.
 
 ---
@@ -280,4 +280,5 @@ Detailed engineering documentation lives in [`docs/`](./docs/README.md):
 - [Architecture Overview](./docs/01_architecture.md)
 - [End-to-End Data Flow](./docs/02_data_flow.md)
 - [Module Specifications](./docs/03_modules.md)
-- [Execution and Verification Log](./docs/06_execution_log.md)
+- [Technical Reference and Interview Q&A](./docs/04_interview_qa.md)
+- [Execution and Verification Log](./docs/05_execution_log.md)
