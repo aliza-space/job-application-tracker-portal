@@ -280,5 +280,4 @@ Detailed engineering documentation lives in [`docs/`](./docs/README.md):
 - [Architecture Overview](./docs/01_architecture.md)
 - [End-to-End Data Flow](./docs/02_data_flow.md)
 - [Module Specifications](./docs/03_modules.md)
-- [Technical Reference and Interview Q&A](./docs/04_interview_qa.md)
 - [Execution and Verification Log](./docs/05_execution_log.md)

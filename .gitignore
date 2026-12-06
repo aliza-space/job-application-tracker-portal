@@ -23,6 +23,9 @@ next-env.d.ts
 *.pem
 *.key
 
+# Private local notes / interview preparation
+docs/04_interview_qa.md
+
 # Logs & runtime artifacts
 logs/
 *.log

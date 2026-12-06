@@ -45,7 +45,7 @@ This chronological log records every engineering step completed in the **Job App
   - Removed hardcoded `POSTGRES_PASSWORD` fallback from `infra/docker-compose.yml` (requiring root `.env`) and updated `package.json` `docker:up`/`docker:down` with `--env-file .env`.
   - Hardened `.gitignore` to exclude all `.env*` secrets (keeping `.env.example`), build outputs, logs, and OS/IDE files.
   - Authored root `README.md`, committed clean codebase (`e218699`) and screenshots under `images/` (`1989776`), and pushed to `https://github.com/aliza-space/job-application-tracker-portal`.
-  - Removed outdated empty template docs (`04_dataset.md`, `05_model_learning.md`), renumbered `06_execution_log.md` to `05_execution_log.md`, updated `docs/01_architecture.md`, `02_data_flow.md`, `03_modules.md`, and created `docs/04_interview_qa.md`.
+  - Removed outdated empty template docs (`04_dataset.md`, `05_model_learning.md`), renumbered `06_execution_log.md` to `05_execution_log.md`, and updated `docs/01_architecture.md`, `02_data_flow.md`, and `03_modules.md`.
 - **Latest Verification Results (2026-12-06):**
   - `npm.cmd run prisma:validate`: Passed.
   - `npm.cmd --workspace=apps/api run typecheck`: Passed.
